@@ -1,0 +1,92 @@
+{
+  "rules": {
+    "users": {
+      ".read": "auth != null",
+      "$uid": {
+        ".write": "auth != null && auth.uid === $uid"
+      }
+    },
+    "usernames": {
+      "$username": {
+        ".read": true,
+        ".write": "auth != null && (!data.exists() || data.val() === auth.uid)",
+        ".validate": "newData.val() === auth.uid"
+      }
+    },
+    "emailIndex": {
+      "$email": {
+        ".read": true,
+        ".write": "auth != null && (!data.exists() || data.val() === auth.uid)",
+        ".validate": "newData.val() === auth.uid"
+      }
+    },
+    "fcmTokens": {
+      "$uid": {
+        ".write": "auth != null && auth.uid === $uid"
+      }
+    },
+    "chats": {
+      "$chatId": {
+        ".read": "auth != null && (!data.exists() || data.child('members').child(auth.uid).exists())",
+        ".write": "auth != null && (!data.exists() || data.child('members').child(auth.uid).exists())"
+      }
+    },
+    "messages": {
+      "$chatId": {
+        ".read": "auth != null && (!root.child('chats').child($chatId).exists() || root.child('chats').child($chatId).child('members').child(auth.uid).exists())",
+        ".write": "auth != null && root.child('chats').child($chatId).child('members').child(auth.uid).exists()"
+      }
+    },
+    "userChats": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null"
+      }
+    },
+    "contacts": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && auth.uid === $uid"
+      }
+    },
+    "calls": {
+      "$callId": {
+        ".read": "auth != null && (data.child('callerId').val() === auth.uid || data.child('calleeId').val() === auth.uid)",
+        ".write": "auth != null && (!data.exists() || data.child('callerId').val() === auth.uid || data.child('calleeId').val() === auth.uid)",
+        ".validate": "newData.hasChildren(['callerId', 'calleeId'])"
+      }
+    },
+    "callLogs": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && auth.uid === $uid"
+      }
+    },
+    "blobs": {
+      "$id": {
+        ".read": "auth != null",
+        ".write": "auth != null && !data.exists()",
+        ".validate": "newData.hasChildren(['data', 'time']) && newData.child('data').isString() && newData.child('data').val().length < 1000000",
+        "data": {},
+        "type": {
+          ".validate": "newData.isString()"
+        },
+        "owner": {
+          ".validate": "newData.val() === auth.uid"
+        },
+        "time": {
+          ".validate": "newData.isNumber()"
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    },
+    "incoming": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null"
+      }
+    }
+  }
+}

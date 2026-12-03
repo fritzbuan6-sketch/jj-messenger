@@ -1,0 +1,17 @@
+{
+    "name": "J&J Messenger",
+    "short_name": "J&J",
+    "start_url": ".",
+    "display": "standalone",
+    "background_color": "#0D1220",
+    "theme_color": "#1E6BFF",
+    "description": "J&J Messenger - chat, voice messages and calls.",
+    "orientation": "portrait-primary",
+    "prefer_related_applications": false,
+    "icons": [
+        {"src": "icons/Icon-192.png", "sizes": "192x192", "type": "image/png"},
+        {"src": "icons/Icon-512.png", "sizes": "512x512", "type": "image/png"},
+        {"src": "icons/Icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable"},
+        {"src": "icons/Icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+    ]
+}
